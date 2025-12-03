@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMPULSE | AI-Powered Job Automation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #6C63FF;
+            --primary-light: #8A84FF;
+            --secondary: #FF6584;
+            --accent: #36D1DC;
+            --light: #F8F9FF;
+            --light-gray: #F0F2FE;
+            --gray: #E6E9FF;
+            --dark: #2A2D5A;
+            --text: #4A4D7A;
+            --shadow: 10px 10px 20px rgba(188, 188, 255, 0.2), -10px -10px 20px rgba(255, 255, 255, 0.8);
+            --shadow-inset: inset 5px 5px 10px rgba(188, 188, 255, 0.2), inset -5px -5px 10px rgba(255, 255, 255, 0.8);
+            --border-radius: 20px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #F8F9FF 0%, #F0F2FE 100%);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            transition: var(--transition);
+            background: rgba(248, 249, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(230, 233, 255, 0.8);
+            box-shadow: 0 2px 10px rgba(108, 99, 255, 0.05);
+        }
+        
+        header.scrolled {
+            padding: 12px 0;
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            z-index: 1001;
+        }
+        
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            transform: rotate(15deg);
+            flex-shrink: 0;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 50px;
+            transition: var(--transition);
+            font-size: 15px;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+            background: rgba(108, 99, 255, 0.1);
+        }
+        
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .header-button {
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        
+        .get-started-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3);
+        }
+        
+        .download-btn {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .internship-btn {
+            background: linear-gradient(135deg, #FF6584, #FF8E9E);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(255, 101, 132, 0.3);
+        }
+        
+        .get-started-btn:hover, .download-btn:hover, .internship-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .get-started-btn:hover {
+            box-shadow: 0 6px 16px rgba(108, 99, 255, 0.4);
+        }
+        
+        .internship-btn:hover {
+            box-shadow: 0 6px 16px rgba(255, 101, 132, 0.4);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 140px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .hero-text h1 {
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: var(--text);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.4);
+        }
+        
+        .internship-cta-button {
+            background: linear-gradient(135deg, #FF6584, #FF8E9E);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(255, 101, 132, 0.3);
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        
+        .internship-cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 101, 132, 0.4);
+        }
+        
+        /* App Preview */
+        .app-preview {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background: var(--light-gray);
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .app-screen {
+            width: 280px;
+            height: 560px;
+            background: white;
+            border-radius: 35px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .screen-header {
+            height: 55px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            margin: -20px -20px 20px -20px;
+            border-radius: 35px 35px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .screen-content {
+            padding: 10px;
+            height: calc(100% - 55px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .app-placeholder {
+            text-align: center;
+            color: var(--text);
+            padding: 0 10px;
+        }
+        
+        .app-placeholder-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--light-gray), var(--light));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            color: var(--primary);
+            box-shadow: var(--shadow-inset);
+        }
+        
+        .app-placeholder h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .app-placeholder p {
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .unlock-message {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 25px;
+            background: rgba(108, 99, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+        
+        /* Sections */
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.4rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1rem;
+            color: var(--text);
+            padding: 0 15px;
+        }
+        
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .feature-card {
+            background: var(--light);
+            border-radius: var(--border-radius);
+            padding: 30px 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 15px 15px 30px rgba(188, 188, 255, 0.25), -15px -15px 30px rgba(255, 255, 255, 0.9);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--light-gray), var(--light));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+            color: var(--primary);
+            box-shadow: var(--shadow-inset);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+        
+        .feature-card p {
+            color: var(--text);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        /* Feature Details Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            padding: 20px;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+        
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: var(--text);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .modal-close:hover {
+            color: var(--primary);
+            background: rgba(108, 99, 255, 0.1);
+        }
+        
+        .app-dashboard {
+            margin-top: 25px;
+            background: var(--light-gray);
+            border-radius: 15px;
+            padding: 20px;
+        }
+        
+        .dashboard-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .dashboard-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        
+        /* Hiring Banner */
+        .hiring-banner {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            padding: 50px 25px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+            box-shadow: 0 15px 30px rgba(108, 99, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .hiring-banner::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -100px;
+            right: -50px;
+            z-index: -1;
+        }
+        
+        .hiring-banner::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            bottom: -75px;
+            left: -40px;
+            z-index: -1;
+        }
+        
+        .hiring-banner h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .hiring-banner p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+        
+        .hiring-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 25px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 35px;
+            height: 3px;
+            background: var(--accent);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #C5C7E6;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #C5C7E6;
+            font-size: 0.85rem;
+        }
+        
+        /* Download Button */
+        .download-button {
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            width: fit-content;
+            margin: 20px auto;
+            font-size: 0.95rem;
+        }
+        
+        .download-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4);
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100%;
+            background: var(--light);
+            z-index: 1002;
+            transition: var(--transition);
+            padding: 80px 25px 30px;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+        }
+        
+        .mobile-menu.active {
+            right: 0;
+        }
+        
+        .mobile-menu .nav-links {
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .mobile-menu .nav-links a {
+            padding: 12px 20px;
+            border-radius: 12px;
+            display: block;
+            background: rgba(108, 99, 255, 0.05);
+        }
+        
+        .mobile-menu-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .mobile-menu-buttons .header-button {
+            justify-content: center;
+            padding: 12px 20px;
+            font-size: 15px;
+        }
+        
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .app-preview {
+                height: 400px;
+                order: -1;
+            }
+            
+            .header-buttons {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.4rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .hero {
+                padding: 120px 0 60px;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.2rem;
+                text-align: center;
+            }
+            
+            .hero-text p {
+                text-align: center;
+                font-size: 1rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .hiring-banner h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .app-screen {
+                width: 260px;
+                height: 520px;
+            }
+            
+            .app-preview {
+                height: 380px;
+            }
+            
+            .hiring-banner {
+                padding: 40px 20px;
+            }
+            
+            .hiring-banner h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hiring-banner p {
+                font-size: 1rem;
+            }
+            
+            .hiring-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hiring-buttons .cta-button {
+                width: 100%;
+                max-width: 280px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .modal {
+                padding: 25px 20px;
+            }
+            
+            .feature-card {
+                padding: 25px 20px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .footer-column {
+                text-align: center;
+            }
+            
+            .footer-column h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .social-icons {
+                justify-content: center;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-buttons .cta-button,
+            .hero-buttons .internship-cta-button {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-text h1 {
+                font-size: 1.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .app-screen {
+                width: 240px;
+                height: 480px;
+            }
+            
+            .app-preview {
+                height: 350px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .hero-buttons .cta-button,
+            .hero-buttons .internship-cta-button {
+                width: 100%;
+            }
+            
+            .cta-button, .internship-cta-button {
+                padding: 12px 25px;
+                font-size: 0.95rem;
+            }
+            
+            .feature-card {
+                padding: 22px 18px;
+            }
+            
+            .feature-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+            
+            .hiring-banner {
+                padding: 35px 18px;
+            }
+            
+            .hiring-banner h2 {
+                font-size: 1.6rem;
+            }
+            
+            .mobile-menu {
+                width: 85%;
+            }
+        }
+        
+        @media (min-width: 1201px) {
+            .mobile-menu {
+                display: none;
+            }
+        }
+        
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Floating Icons */
+        .floating-icon {
+            position: absolute;
+            z-index: -1;
+            color: rgba(108, 99, 255, 0.1);
+            font-size: 2.5rem;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        
+        /* Glowing Button */
+        .glowing-button {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glowing-button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .glowing-button:hover::after {
+            opacity: 1;
+        }
+        
+        /* Ensure no horizontal scroll */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        /* Improve touch targets for mobile */
+        button, 
+        .header-button,
+        .cta-button,
+        .nav-links a {
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Better spacing for mobile */
+        .container {
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+        
+        /* Fix modal scrolling on mobile */
+        .modal {
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        /* Improve text readability on mobile */
+        p, li, .feature-card p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        /* Hero Button Container */
+        .hero-button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+            align-items: flex-start;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-button-container {
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <div class="logo-icon">I</div>
+                    <span>IMPULSE</span>
+                </a>
+                
+                <div class="header-buttons">
+                    <button class="header-button get-started-btn glowing-button" id="getStartedBtn">
+                        <i class="fas fa-play-circle"></i> Get Started
+                    </button>
+                    <a href="https://warehouse.appilix.com/uploads/app-apk-692f29ce57a64-1764698574.apk" class="header-button download-btn" target="_blank">
+                        <i class="fas fa-download"></i> App
+                    </a>
+                    <a href="mailto:impulselearncompany@gmail.com?subject=Internship Application" class="header-button internship-btn">
+                        <i class="fas fa-briefcase"></i> Internship
+                    </a>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="nav-links">
+            <a href="#home" class="menu-link">Home</a>
+            <a href="#features" class="menu-link">Features</a>
+            <a href="#about" class="menu-link">About Us</a>
+            <a href="#vision" class="menu-link">Vision</a>
+            <a href="#contact" class="menu-link">Contact</a>
+        </div>
+        
+        <div class="mobile-menu-buttons">
+            <button class="header-button get-started-btn glowing-button" id="getStartedBtnMobile">
+                <i class="fas fa-play-circle"></i> Get Started
+            </button>
+            <a href="https://warehouse.appilix.com/uploads/app-apk-692f29ce57a64-1764698574.apk" class="header-button download-btn" target="_blank">
+                <i class="fas fa-download"></i> Download App
+            </a>
+            <a href="mailto:impulselearncompany@gmail.com?subject=Internship Application" class="header-button internship-btn">
+                <i class="fas fa-briefcase"></i> Apply Internship
+            </a>
+        </div>
+    </div>
+    
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- Feature Details Modal -->
+    <div class="modal-overlay" id="featureModal">
+        <div class="modal">
+            <button class="modal-close" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2>IMPULSE App Features</h2>
+            <div class="modal-content">
+                <p>Welcome to IMPULSE - Your AI-powered job automation companion. Here's what you get when you get started:</p>
+                
+                <div class="app-dashboard">
+                    <h3 style="margin-bottom: 15px; text-align: center;">Your IMPULSE Dashboard</h3>
+                    
+                    <div class="dashboard-item">
+                        <div class="dashboard-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin: 0; font-size: 1rem;">Auto-Applied: 24 jobs</h4>
+                            <p style="margin: 0; font-size: 0.85rem; color: var(--text);">Today</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-item">
+                        <div class="dashboard-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin: 0; font-size: 1rem;">Coding Challenge</h4>
+                            <p style="margin: 0; font-size: 0.85rem; color: var(--text);">Solve in 2 hours</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-item">
+                        <div class="dashboard-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin: 0; font-size: 1rem;">15 Day Streak</h4>
+                            <p style="margin: 0; font-size: 0.85rem; color: var(--text);">Keep going!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-item">
+                        <div class="dashboard-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin: 0; font-size: 1rem;">XP: 2,450</h4>
+                            <p style="margin: 0; font-size: 0.85rem; color: var(--text);">Level 8 Achieved</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 25px;">
+                    <h3>Complete Feature Set:</h3>
+                    
+                    <div style="margin: 15px 0; padding: 15px; background: var(--light-gray); border-radius: 12px;">
+                        <h4 style="margin-bottom: 8px; font-size: 1.1rem;">Smart Job Search</h4>
+                        <p style="font-size: 0.95rem;">Our AI scans all major job portals to find the best opportunities matching your skills.</p>
+                    </div>
+                    
+                    <div style="margin: 15px 0; padding: 15px; background: var(--light-gray); border-radius: 12px;">
+                        <h4 style="margin-bottom: 8px; font-size: 1.1rem;">Auto-Apply Engine</h4>
+                        <p style="font-size: 0.95rem;">Automatically apply to hundreds of relevant internships and jobs with customized applications.</p>
+                    </div>
+                    
+                    <div style="margin: 15px 0; padding: 15px; background: var(--light-gray); border-radius: 12px;">
+                        <h4 style="margin-bottom: 8px; font-size: 1.1rem;">Resume Matching</h4>
+                        <p style="font-size: 0.95rem;">AI analyzes your resume and matches it with job requirements, suggesting improvements.</p>
+                    </div>
+                    
+                    <div style="margin: 15px 0; padding: 15px; background: var(--light-gray); border-radius: 12px;">
+                        <h4 style="margin-bottom: 8px; font-size: 1.1rem;">Personalized Coding Tasks</h4>
+                        <p style="font-size: 0.95rem;">Get coding challenges based on your target job roles, with difficulty scaling as you improve.</p>
+                    </div>
+                    
+                    <div style="margin: 15px 0; padding: 15px; background: var(--light-gray); border-radius: 12px;">
+                        <h4 style="margin-bottom: 8px; font-size: 1.1rem;">Progress Tracking</h4>
+                        <p style="font-size: 0.95rem;">Track your XP, streaks, rewards, and learning schedule with detailed analytics.</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <h3>Ready to revolutionize your job search?</h3>
+                    <p>Download the IMPULSE app now and start your journey to career success!</p>
+                    <a href="https://warehouse.appilix.com/uploads/app-apk-692f29ce57a64-1764698574.apk" class="download-button glowing-button" target="_blank">
+                        <i class="fas fa-download"></i> Download IMPULSE App
+                    </a>
+                    <p style="margin-top: 8px; font-size: 0.85rem; color: var(--text);">APK file for Android devices</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-icon" style="top: 10%; left: 5%;"><i class="fas fa-robot"></i></div>
+        <div class="floating-icon" style="top: 20%; right: 8%;"><i class="fas fa-briefcase"></i></div>
+        <div class="floating-icon" style="bottom: 30%; left: 7%;"><i class="fas fa-chart-line"></i></div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text fade-in">
+                    <h1>AI-Powered Job Automation for the Future</h1>
+                    <p>IMPULSE searches all major job portals, auto-applies to internships and jobs, recommends roles based on your skills, and prepares you with personalized coding tasks, XP, streaks, and rewards.</p>
+                    
+                    <!-- Updated Hero Buttons Container -->
+                    <div class="hero-button-container">
+                        <button class="cta-button glowing-button" id="getStartedHero">
+                            <i class="fas fa-play-circle"></i> Get Started Free
+                        </button>
+                        <a href="mailto:impulselearncompany@gmail.com?subject=Internship Application" class="internship-cta-button glowing-button">
+                            <i class="fas fa-briefcase"></i> Apply for Internship
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hero-visual fade-in">
+                    <div class="app-preview">
+                        <div class="app-screen">
+                            <div class="screen-header">
+                                IMPULSE Dashboard
+                            </div>
+                            <div class="screen-content">
+                                <div class="app-placeholder">
+                                    <div class="app-placeholder-icon">
+                                        <i class="fas fa-lock"></i>
+                                    </div>
+                                    <h3>Unlock Your Dashboard</h3>
+                                    <p>Get started to access your personalized job automation dashboard with real-time stats and progress tracking.</p>
+                                    <div class="unlock-message">
+                                        Click "Get Started" to unlock
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Powerful Features</h2>
+                <p>IMPULSE combines advanced AI with intuitive design to revolutionize your job search and skill development.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Smart Job Search</h3>
+                    <p>Our AI scans all major job portals simultaneously, finding opportunities that match your skills and preferences in real-time.</p>
+                    <div style="background: var(--light-gray); padding: 12px; border-radius: 10px; margin-top: 12px;">
+                        <p style="margin: 4px 0; font-size: 0.9rem;">✓ Searches 50+ job portals</p>
+                        <p style="margin: 4px 0; font-size: 0.9rem;">✓ Real-time updates</p>
+                        <p style="margin: 4px 0; font-size: 0.9rem;">✓ Smart filtering</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Auto-Apply Engine</h3>
+                    <p>Automatically apply to hundreds of relevant internships and jobs with customized applications tailored to each position.</p>
+                    <div style="background: var(--light-gray); padding: 12px; border-radius: 10px; margin-top: 12px;">
+                        <p style="margin: 4px 0; font-size: 0.9rem;">✓ Customized applications</p>
+                        <p style="margin: 4px 0; font-size: 0.9rem;">✓ One-click setup</p>
+                        <p style="margin: 4px 0; font-size: 0.9rem;">✓ Progress tracking</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Resume-Match Algorithm</h3>
+                    <p>AI-powered analysis that matches your resume with job requirements and suggests improvements for better success rates.</p>
+                    <div style="background: var(--light-gray); padding: 12px; border-radius: 10px; margin-top: 12px;">
+                        <p style="margin: 4px 0; font-size: 0.9rem;">✓ ATS optimization</p>
+                        <p style="margin: 4px 0; font-size: 0.9rem;">✓ Skill gap analysis</p>
+                        <p style="margin: 4px 0; font-size: 0.9rem;">✓ Improvement suggestions</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Coding Challenges</h3>
+                    <p>Personalized coding tasks based on target job roles, with instant feedback and progressive difficulty scaling.</p>
+                    <div style="background: var(--light-gray); padding: 12px; border-radius: 10px; margin-top: 12px;">
+                        <p style="margin: 4px 0; font-size: 0.9rem;">✓ 1000+ challenges</p>
+                        <p style="margin: 4px 0; font-size: 0.9rem;">✓ Company-specific tasks</p>
+                        <p style="margin: 4px 0; font-size: 0.9rem;">✓ Real-time evaluation</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Progress Analytics</h3>
+                    <p>Track your application success rate, skill growth, and interview performance with detailed visual analytics.</p>
+                    <div style="background: var(--light-gray); padding: 12px; border-radius: 10px; margin-top: 12px;">
+                        <p style="margin: 4px 0; font-size: 0.9rem;">✓ XP & Streak system</p>
+                        <p style="margin: 4px 0; font-size: 0.9rem;">✓ Reward milestones</p>
+                        <p style="margin: 4px 0; font-size: 0.9rem;">✓ Detailed insights</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Learn & Grow</h3>
+                    <p>Daily preparation plans, skill recommendations, and learning schedules to keep you on track for career success.</p>
+                    <div style="background: var(--light-gray); padding: 12px; border-radius: 10px; margin-top: 12px;">
+                        <p style="margin: 4px 0; font-size: 0.9rem;">✓ Personalized schedule</p>
+                        <p style="margin: 4px 0; font-size: 0.9rem;">✓ Skill recommendations</p>
+                        <p style="margin: 4px 0; font-size: 0.9rem;">✓ Daily tasks</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="https://warehouse.appilix.com/uploads/app-apk-692f29ce57a64-1764698574.apk" class="download-button glowing-button" target="_blank">
+                    <i class="fas fa-download"></i> Download IMPULSE App Now
+                </a>
+                <p style="margin-top: 8px; color: var(--text); font-size: 0.95rem;">Android APK - Free to use</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>About IMPULSE</h2>
+                <p>We're a 2025 startup on a mission to democratize job opportunities through intelligent automation and personalized career development.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Our Story</h3>
+                    <p>IMPULSE was founded in 2025 by a team of young engineers and career enthusiasts who recognized the inefficiencies in traditional job searching.</p>
+                    <p style="margin-top: 10px;">As a fresh startup, we're passionate about building innovative solutions that make career opportunities accessible.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Our Team</h3>
+                    <p>We're a passionate team of AI engineers, developers, and career experts working to revolutionize how people find and secure jobs.</p>
+                    <p style="margin-top: 10px;">Our mission is to make the job search process efficient, effective, and accessible to all.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Our Vision</h3>
+                    <p>We're building the future of job automation - where AI handles the tedious parts of job searching while humans focus on skill development.</p>
+                    <p style="margin-top: 10px;">Our goal is to help users save time and increase their job search success rates dramatically.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section id="vision" class="vision" style="background: linear-gradient(135deg, #F8F9FF 0%, #F0F2FE 100%);">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Our Vision for the Future</h2>
+                <p>As a 2025 startup, we're focused on building innovative solutions that make career development smarter and more accessible.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Advanced AI Development</h3>
+                    <p>Continuously improving our algorithms to provide smarter job recommendations and personalized career guidance.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile-First Experience</h3>
+                    <p>Building seamless mobile experiences that allow users to manage their job search and skill development on-the-go.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Student-Centric Design</h3>
+                    <p>Creating tools specifically designed for students and early-career professionals to kickstart their careers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hiring Banner -->
+    <section class="hiring-section">
+        <div class="container">
+            <div class="hiring-banner fade-in">
+                <h2>We Are Hiring!</h2>
+                <p>Join our mission to revolutionize job automation and career development. We're looking for passionate interns to help build the future of IMPULSE.</p>
+                <p style="font-weight: 600; font-size: 1.2rem; margin: 25px 0;">Intern positions: Web Development & Machine Learning</p>
+                
+                <div class="hiring-buttons">
+                    <a href="https://forms.gle/RH9wepLehPuN1PBd7" target="_blank" class="cta-button glowing-button" style="background: white; color: var(--primary);">
+                        Apply via Form
+                    </a>
+                    <a href="mailto:impulselearncompany@gmail.com?subject=Internship Application" class="cta-button glowing-button" style="background: #FF6584; color: white;">
+                        Apply via Email
+                    </a>
+                </div>
+                <p style="margin-top: 20px; font-size: 0.95rem;">Email: impulselearncompany@gmail.com</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Contact Us</h2>
+                <p>Have questions or want to learn more? Get in touch with our team.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email</h3>
+                    <p>hello@impulse-careers.com</p>
+                    <p style="font-size: 0.9rem; color: var(--text); margin-top: 8px;">We respond within 24 hours</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Support</h3>
+                    <p>help.impulse-careers.com</p>
+                    <p style="font-size: 0.9rem; color: var(--text); margin-top: 8px;">24/7 chat support</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Download App</h3>
+                    <p>Get IMPULSE on your device</p>
+                    <a href="https://warehouse.appilix.com/uploads/app-apk-692f29ce57a64-1764698574.apk" class="cta-button glowing-button" target="_blank" style="margin-top: 12px; padding: 10px 20px; display: inline-flex;">
+                        <i class="fas fa-download"></i> Download Now
+                    </a>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Internship Applications</h3>
+                    <p>Interested in joining our team?</p>
+                    <a href="mailto:impulselearncompany@gmail.com?subject=Internship Application" class="cta-button glowing-button" style="margin-top: 12px; padding: 10px 20px; background: #FF6584; display: inline-flex;">
+                        <i class="fas fa-paper-plane"></i> Apply Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>IMPULSE</h3>
+                    <p style="color: #C5C7E6; margin-bottom: 15px; font-size: 0.95rem;">AI-powered job automation platform for students and professionals.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Product</h3>
+                    <ul class="footer-links">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#download">Download</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#api">API</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#vision">Vision</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#help">Help Center</a></li>
+                        <li><a href="#community">Community</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2025 IMPULSE AI. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const menuLinks = document.querySelectorAll('.menu-link');
+        const header = document.getElementById('header');
+        
+        // Toggle mobile menu
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        // Close menu when clicking overlay
+        menuOverlay.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            menuOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close menu when clicking a link
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                menuOverlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Fade-in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', fadeInOnScroll);
+        window.addEventListener('load', fadeInOnScroll);
+        
+        // Feature Modal
+        const featureModal = document.getElementById('featureModal');
+        const getStartedBtn = document.getElementById('getStartedBtn');
+        const getStartedHero = document.getElementById('getStartedHero');
+        const getStartedBtnMobile = document.getElementById('getStartedBtnMobile');
+        const closeModal = document.getElementById('closeModal');
+        
+        // Open modal when "Get Started Free" is clicked
+        [getStartedBtn, getStartedHero, getStartedBtnMobile].forEach(button => {
+            if (button) {
+                button.addEventListener('click', () => {
+                    featureModal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                    
+                    // Close mobile menu if open
+                    mobileMenu.classList.remove('active');
+                    menuOverlay.classList.remove('active');
+                });
+            }
+        });
+        
+        // Close modal
+        closeModal.addEventListener('click', () => {
+            featureModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close modal when clicking outside
+        featureModal.addEventListener('click', (e) => {
+            if (e.target === featureModal) {
+                featureModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    mobileMenu.classList.remove('active');
+                    menuOverlay.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+        
+        // Initialize animations on load
+        window.addEventListener('load', () => {
+            fadeInOnScroll();
+            
+            // Add animation to feature cards with delay
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach((card, index) => {
+                card.style.transitionDelay = `${index * 0.1}s`;
+            });
+        });
+        
+        // Update copyright year to 2025
+        document.addEventListener('DOMContentLoaded', () => {
+            const copyrightElement = document.querySelector('.copyright');
+            if (copyrightElement) {
+                copyrightElement.innerHTML = copyrightElement.innerHTML.replace('2023', '2025');
+            }
+        });
+        
+        // Prevent horizontal scroll on mobile
+        window.addEventListener('resize', () => {
+            document.body.style.overflowX = 'hidden';
+        });
+        
+        // Improve mobile touch experience
+        document.addEventListener('touchstart', () => {}, {passive: true});
+    </script>
+</body>
+</html>
